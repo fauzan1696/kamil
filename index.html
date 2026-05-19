@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Little Space 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=DM+Serif+Display:ital@0;1&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #f5c6d8;
+    --pink-deep: #e89ab8;
+    --lavender: #d8c6f0;
+    --mint: #c6ead8;
+    --peach: #f5dcc6;
+    --cream: #fdf8f3;
+    --text: #5a4a5a;
+    --text-light: #9a8a9a;
+    --white: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Gowun Dodum', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Decorative blobs */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -120px; right: -120px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, #f5c6d8cc 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -100px; left: -100px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, #d8c6f0aa 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* Floating petals */
+  .petal {
+    position: fixed;
+    font-size: 18px;
+    opacity: 0;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 0;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-40px) rotate(0deg); opacity: 0.7; }
+    100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 60px 0 40px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .avatar-wrap {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 24px;
+  }
+  .avatar-ring {
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    padding: 4px;
+    background: linear-gradient(135deg, var(--pink), var(--lavender), var(--mint));
+    display: inline-block;
+  }
+  .avatar {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fde8ef, #ede8fd);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 52px;
+    overflow: hidden;
+    position: relative;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .avatar-badge {
+    position: absolute;
+    bottom: 6px; right: 6px;
+    background: white;
+    border-radius: 50%;
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    box-shadow: 0 2px 8px #e89ab844;
+  }
+  .name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem;
+    color: var(--text);
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .tagline {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .socials { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .social-pill {
+    background: white;
+    border: 1.5px solid var(--pink);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 0.8rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    font-family: 'Gowun Dodum', sans-serif;
+  }
+  .social-pill:hover { background: var(--pink); color: white; transform: translateY(-2px); }
+
+  /* Section titles */
+  .section { margin-bottom: 36px; animation: fadeUp 0.8s ease both; }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    color: var(--text);
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--pink-deep), transparent);
+    border-radius: 2px;
+  }
+  .section-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--pink-deep);
+    flex-shrink: 0;
+  }
+
+  /* About card */
+  .about-card {
+    background: white;
+    border-radius: 20px;
+    padding: 24px 28px;
+    border: 1.5px solid #f5c6d855;
+    box-shadow: 0 4px 24px #f5c6d822;
+    line-height: 1.8;
+    font-size: 0.97rem;
+    color: var(--text);
+    position: relative;
+    overflow: hidden;
+  }
+  .about-card::before {
+    content: '❝';
+    position: absolute;
+    top: 10px; right: 18px;
+    font-size: 3rem;
+    color: #f5c6d840;
+    font-family: serif;
+    line-height: 1;
+  }
+
+  /* Tags */
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag {
+    font-size: 0.78rem;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-family: 'Gowun Dodum', sans-serif;
+  }
+  .tag-pink { background: #fde8ef; color: #c0607a; }
+  .tag-lavender { background: #ede8fd; color: #7a60c0; }
+  .tag-mint { background: #e8fdf3; color: #3a9e72; }
+  .tag-peach { background: #fdf0e8; color: #c07840; }
+
+  /* Gallery */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .gallery-item {
+    aspect-ratio: 1;
+    border-radius: 16px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fde8ef, #ede8fd);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    border: 1.5px solid #f5c6d844;
+  }
+  .gallery-item:hover { transform: scale(1.03); box-shadow: 0 8px 24px #f5c6d844; }
+  .gallery-item img, .gallery-item video {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .gallery-item .placeholder-emoji { font-size: 2rem; opacity: 0.5; }
+  .gallery-item .upload-label {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 6px; cursor: pointer;
+    font-size: 0.75rem; color: var(--text-light);
+  }
+  .gallery-item .upload-label span { font-size: 1.5rem; }
+  .gallery-item input[type=file] { display: none; }
+
+  /* Video slot */
+  .video-slot {
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fde8ef, #ede8fd);
+    aspect-ratio: 16/9;
+    display: flex; align-items: center; justify-content: center;
+    border: 1.5px solid #f5c6d844;
+    position: relative;
+    cursor: pointer;
+  }
+  .video-slot video { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
+  .video-slot .placeholder {
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    color: var(--text-light); font-size: 0.85rem; text-align: center;
+  }
+  .video-slot .placeholder span { font-size: 2.5rem; }
+  .video-slot input[type=file] { display: none; }
+
+  /* Music Player */
+  .player-card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px 24px;
+    border: 1.5px solid #d8c6f055;
+    box-shadow: 0 4px 24px #d8c6f022;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .player-top { display: flex; align-items: center; gap: 16px; }
+  .album-art {
+    width: 64px; height: 64px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #d8c6f0, #f5c6d8);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .album-art.spinning { animation: spin 4s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .track-info { flex: 1; min-width: 0; }
+  .track-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.05rem;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .track-sub { font-size: 0.78rem; color: var(--text-light); margin-top: 2px; }
+  .player-controls { display: flex; align-items: center; gap: 16px; justify-content: center; }
+  .ctrl-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-light); font-size: 1.1rem;
+    transition: color 0.2s, transform 0.15s;
+    padding: 4px;
+  }
+  .ctrl-btn:hover { color: var(--pink-deep); transform: scale(1.15); }
+  .play-btn {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink), var(--lavender));
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    transition: transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px #f5c6d866;
+  }
+  .play-btn:hover { transform: scale(1.08); box-shadow: 0 6px 20px #e89ab866; }
+  .progress-wrap { display: flex; align-items: center; gap: 10px; }
+  .progress-bar {
+    flex: 1; height: 4px;
+    background: #f5c6d850;
+    border-radius: 999px;
+    cursor: pointer;
+    position: relative;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(to right, var(--pink-deep), var(--lavender));
+    width: 0%; transition: width 0.1s;
+  }
+  .progress-time { font-size: 0.72rem; color: var(--text-light); min-width: 34px; text-align: right; }
+  .upload-music {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    border: 1.5px dashed var(--pink);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-size: 0.82rem; color: var(--text-light);
+  }
+  .upload-music:hover { background: #fde8ef; }
+  .upload-music input { display: none; }
+
+  /* Playlist */
+  .playlist { display: flex; flex-direction: column; gap: 4px; }
+  .playlist-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-size: 0.85rem;
+  }
+  .playlist-item:hover { background: #fde8ef55; }
+  .playlist-item.active { background: #fde8ef; color: var(--pink-deep); font-weight: 500; }
+  .playlist-num { width: 18px; text-align: center; font-size: 0.75rem; color: var(--text-light); }
+  .playlist-item.active .playlist-num { color: var(--pink-deep); }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 30px 0 10px;
+    font-size: 0.78rem;
+    color: var(--text-light);
+    animation: fadeUp 0.8s ease 0.6s both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Staggered sections */
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.2s; }
+  .section:nth-child(4) { animation-delay: 0.3s; }
+  .section:nth-child(5) { animation-delay: 0.4s; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 999px; }
+
+  /* Edit hint */
+  .edit-hint {
+    background: linear-gradient(135deg, #fde8ef, #ede8fd);
+    border-radius: 12px; padding: 12px 16px;
+    font-size: 0.8rem; color: var(--text-light);
+    text-align: center; margin-bottom: 32px;
+    border: 1px dashed var(--pink);
+  }
+
+  @media (max-width: 480px) {
+    .name { font-size: 1.9rem; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Falling petals -->
+<div id="petals"></div>
+
+<div class="page">
+
+  <!-- Edit hint -->
+  <div class="edit-hint">
+    ✏️ Ganti nama, bio, dan foto di file ini sesuai kamu ya~ Cari teks <code>NAMA KAMU</code>, <code>bio_kamu</code>, dll.
+  </div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="avatar-wrap">
+      <div class="avatar-ring">
+        <div class="avatar" id="avatarBox">
+          <!-- Ganti src dengan path foto kamu, atau biarkan emoji -->
+          🌸
+          <!-- <img src="foto-kamu.jpg" alt="foto"> -->
+        </div>
+      </div>
+      <div class="avatar-badge">✨</div>
+    </div>
+
+    <h1 class="name">Nama Kamu</h1>
+    <!-- Ganti "Nama Kamu" dengan namamu -->
+
+    <p class="tagline">just living, loving & creating</p>
+
+    <div class="socials">
+      <a class="social-pill" href="#">Instagram</a>
+      <a class="social-pill" href="#">TikTok</a>
+      <a class="social-pill" href="#">Spotify</a>
+      <a class="social-pill" href="#">YouTube</a>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="section">
+    <div class="section-title"><div class="section-dot"></div> tentang aku</div>
+    <div class="about-card">
+      <!-- Ganti isi bio ini dengan cerita tentang kamu! -->
+      haii, selamat datang di sudut kecil dunia maya aku 🌷<br><br>
+      aku suka hal-hal yang bikin hati hangat — musik, sore hari, hujan, dan kopi hangat.
+      di sini aku share hal-hal yang aku suka dan momen-momen kecil yang berarti buat aku.
+      <br><br>
+      senang kamu mampir! 💌
+      <div class="tags">
+        <span class="tag tag-pink">🎵 musik</span>
+        <span class="tag tag-lavender">📷 fotografi</span>
+        <span class="tag tag-mint">☕ kopi</span>
+        <span class="tag tag-peach">🌿 alam</span>
+        <span class="tag tag-pink">✍️ nulis</span>
+        <span class="tag tag-lavender">🎬 film</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY FOTO -->
+  <div class="section">
+    <div class="section-title"><div class="section-dot"></div> galeri foto</div>
+    <div class="gallery-grid" id="photoGrid">
+      <!-- 6 slot foto, klik untuk upload -->
+      <div class="gallery-item" onclick="document.getElementById('p1').click()">
+        <label class="upload-label"><span>🌸</span>klik upload foto<input type="file" id="p1" accept="image/*" onchange="loadPhoto(this,'ph1')"></label>
+        <img id="ph1" style="display:none">
+      </div>
+      <div class="gallery-item" onclick="document.getElementById('p2').click()">
+        <label class="upload-label"><span>🌷</span>klik upload foto<input type="file" id="p2" accept="image/*" onchange="loadPhoto(this,'ph2')"></label>
+        <img id="ph2" style="display:none">
+      </div>
+      <div class="gallery-item" onclick="document.getElementById('p3').click()">
+        <label class="upload-label"><span>🌼</span>klik upload foto<input type="file" id="p3" accept="image/*" onchange="loadPhoto(this,'ph3')"></label>
+        <img id="ph3" style="display:none">
+      </div>
+      <div class="gallery-item" onclick="document.getElementById('p4').click()">
+        <label class="upload-label"><span>🍡</span>klik upload foto<input type="file" id="p4" accept="image/*" onchange="loadPhoto(this,'ph4')"></label>
+        <img id="ph4" style="display:none">
+      </div>
+      <div class="gallery-item" onclick="document.getElementById('p5').click()">
+        <label class="upload-label"><span>🎀</span>klik upload foto<input type="file" id="p5" accept="image/*" onchange="loadPhoto(this,'ph5')"></label>
+        <img id="ph5" style="display:none">
+      </div>
+      <div class="gallery-item" onclick="document.getElementById('p6').click()">
+        <label class="upload-label"><span>🌙</span>klik upload foto<input type="file" id="p6" accept="image/*" onchange="loadPhoto(this,'ph6')"></label>
+        <img id="ph6" style="display:none">
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO -->
+  <div class="section">
+    <div class="section-title"><div class="section-dot"></div> video</div>
+    <div class="video-slot" id="videoSlot" onclick="document.getElementById('vupload').click()">
+      <div class="placeholder" id="videoPlaceholder">
+        <span>🎬</span>
+        klik untuk upload video kamu
+      </div>
+      <video id="videoEl" style="display:none" controls></video>
+      <input type="file" id="vupload" accept="video/*" onchange="loadVideo(this)" style="display:none">
+    </div>
+  </div>
+
+  <!-- MUSIC PLAYER -->
+  <div class="section">
+    <div class="section-title"><div class="section-dot"></div> musik aku</div>
+    <div class="player-card">
+      <div class="player-top">
+        <div class="album-art" id="albumArt">🎵</div>
+        <div class="track-info">
+          <div class="track-name" id="trackName">— belum ada musik —</div>
+          <div class="track-sub" id="trackSub">upload .mp3 kamu di bawah</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <span class="progress-time" id="curTime">0:00</span>
+        <div class="progress-bar" id="progressBar" onclick="seekAudio(event)">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-time" id="durTime">0:00</span>
+      </div>
+
+      <div class="player-controls">
+        <button class="ctrl-btn" onclick="prevTrack()" title="sebelumnya">⏮</button>
+        <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+        <button class="ctrl-btn" onclick="nextTrack()" title="berikutnya">⏭</button>
+      </div>
+
+      <!-- Playlist -->
+      <div class="playlist" id="playlist"></div>
+
+      <!-- Upload musik -->
+      <label class="upload-music">
+        <span>🎵</span> tambah lagu (.mp3)
+        <input type="file" accept="audio/*" multiple onchange="addTracks(this)">
+      </label>
+    </div>
+  </div>
+
+  <div class="footer">
+    made with 🌸 · <span id="yr"></span>
+  </div>
+
+</div>
+
+<audio id="audioEl"></audio>
+
+<script>
+// Falling petals
+(function(){
+  const emojis = ['🌸','🌷','✨','🍡','🌼','💮'];
+  const cont = document.getElementById('petals');
+  for(let i=0;i<18;i++){
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = emojis[i % emojis.length];
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.animationDuration = (6 + Math.random()*10) + 's';
+    p.style.animationDelay = (Math.random()*12) + 's';
+    p.style.fontSize = (14 + Math.random()*14) + 'px';
+    cont.appendChild(p);
+  }
+})();
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Photo upload
+function loadPhoto(input, imgId) {
+  const file = input.files[0];
+  if (!file) return;
+  const img = document.getElementById(imgId);
+  img.src = URL.createObjectURL(file);
+  img.style.display = 'block';
+  const label = input.closest('.upload-label');
+  if (label) label.style.display = 'none';
+}
+
+// Video upload
+function loadVideo(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const vid = document.getElementById('videoEl');
+  vid.src = URL.createObjectURL(file);
+  vid.style.display = 'block';
+  document.getElementById('videoPlaceholder').style.display = 'none';
+  document.getElementById('videoSlot').onclick = null;
+}
+
+// Music player
+const audio = document.getElementById('audioEl');
+let tracks = [];
+let current = 0;
+
+function fmt(s) {
+  s = Math.floor(s||0);
+  return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
+}
+
+function addTracks(input) {
+  const files = Array.from(input.files);
+  files.forEach(f => {
+    tracks.push({ name: f.name.replace(/\.[^.]+$/,''), url: URL.createObjectURL(f) });
+  });
+  renderPlaylist();
+  if (tracks.length === files.length) loadTrack(0);
+}
+
+function renderPlaylist() {
+  const pl = document.getElementById('playlist');
+  pl.innerHTML = '';
+  tracks.forEach((t, i) => {
+    const div = document.createElement('div');
+    div.className = 'playlist-item' + (i === current ? ' active' : '');
+    div.innerHTML = `<span class="playlist-num">${i===current ? '♪' : i+1}</span> ${t.name}`;
+    div.onclick = () => { loadTrack(i); audio.play(); updatePlayBtn(); };
+    pl.appendChild(div);
+  });
+}
+
+function loadTrack(i) {
+  if (!tracks.length) return;
+  current = i;
+  audio.src = tracks[i].url;
+  document.getElementById('trackName').textContent = tracks[i].name;
+  document.getElementById('trackSub').textContent = 'track ' + (i+1) + ' / ' + tracks.length;
+  document.getElementById('albumArt').textContent = '🎵';
+  renderPlaylist();
+}
+
+function togglePlay() {
+  if (!tracks.length) return;
+  audio.paused ? audio.play() : audio.pause();
+  updatePlayBtn();
+}
+
+function updatePlayBtn() {
+  document.getElementById('playBtn').textContent = audio.paused ? '▶' : '⏸';
+  const art = document.getElementById('albumArt');
+  art.classList.toggle('spinning', !audio.paused);
+}
+
+function prevTrack() {
+  if (!tracks.length) return;
+  loadTrack((current - 1 + tracks.length) % tracks.length);
+  audio.play(); updatePlayBtn();
+}
+
+function nextTrack() {
+  if (!tracks.length) return;
+  loadTrack((current + 1) % tracks.length);
+  audio.play(); updatePlayBtn();
+}
+
+audio.addEventListener('timeupdate', () => {
+  const pct = audio.duration ? (audio.currentTime / audio.duration * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('curTime').textContent = fmt(audio.currentTime);
+  document.getElementById('durTime').textContent = fmt(audio.duration);
+});
+
+audio.addEventListener('ended', nextTrack);
+audio.addEventListener('pause', updatePlayBtn);
+audio.addEventListener('play', updatePlayBtn);
+
+function seekAudio(e) {
+  if (!audio.duration) return;
+  const bar = document.getElementById('progressBar');
+  const rect = bar.getBoundingClientRect();
+  audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+}
+</script>
+</body>
+</html>
